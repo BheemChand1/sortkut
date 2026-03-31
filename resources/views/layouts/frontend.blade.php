@@ -58,12 +58,75 @@
         .reveal {
             opacity: 0;
             transform: translateY(22px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .reveal.in-view {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        .reveal[data-reveal-delay="1"] { transition-delay: 90ms; }
+        .reveal[data-reveal-delay="2"] { transition-delay: 160ms; }
+        .reveal[data-reveal-delay="3"] { transition-delay: 230ms; }
+
+        .hover-lift {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            will-change: transform;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px -25px rgba(12,18,34,0.45);
+        }
+
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            transform: skewX(-20deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+
+        .btn-shimmer:hover::after {
+            left: 130%;
+        }
+
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: -40% -20% auto;
+            height: 140px;
+            background: radial-gradient(circle at 50% 50%, rgba(49, 109, 255, 0.24), transparent 70%);
+            transform: translateY(-22px);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .cv-auto {
+            content-visibility: auto;
+            contain-intrinsic-size: 1px 900px;
         }
 
         .font-devanagari {
@@ -105,9 +168,17 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
-        document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('.reveal').forEach((element) => {
+            if (reduceMotion) {
+                element.classList.add('in-view');
+                return;
+            }
+
+            observer.observe(element);
+        });
 
         const menuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');

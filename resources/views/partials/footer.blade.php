@@ -17,9 +17,9 @@
         <div>
             <h4 class="font-semibold">Support</h4>
             <ul class="mt-3 space-y-2 text-sm text-black/65">
-                <li><a href="#" class="hover:text-cobalt">Help Center</a></li>
-                <li><a href="#" class="hover:text-cobalt">Terms</a></li>
-                <li><a href="#" class="hover:text-cobalt">Privacy</a></li>
+                <li><a href="{{ route('help.center') }}" class="hover:text-cobalt">Help Center</a></li>
+                <li><a href="{{ route('terms') }}" class="hover:text-cobalt">Terms</a></li>
+                <li><a href="{{ route('privacy') }}" class="hover:text-cobalt">Privacy</a></li>
             </ul>
         </div>
 
